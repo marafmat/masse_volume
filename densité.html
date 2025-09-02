@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz : Masse, Volume et Densité</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 40px; background-color: #f4f4f4; }
+    h1 { color: #2c3e50; }
+    .question { margin-bottom: 30px; padding: 20px; background: #fff; border-radius: 8px; box-shadow: 0 0 5px rgba(0,0,0,0.1); }
+    .question h2 { font-size: 18px; color: #34495e; }
+    .options label { display: block; margin: 5px 0; cursor: pointer; }
+    .feedback { margin-top: 10px; font-weight: bold; }
+    .correct { color: green; }
+    .incorrect { color: red; }
+    button { margin-top: 10px; padding: 6px 12px; background-color: #3498db; color: white; border: none; border-radius: 4px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>Quiz : Masse, Volume et Densité</h1>
+
+  <div class="question" id="q1">
+    <h2>1. Un flacon contient 250 mL d’éthanol. Sa masse volumique est de 0,789 g/mL. Quelle est la masse d’éthanol ?</h2>
+    <div class="options">
+      <label><input type="radio" name="q1" value="A"> A. 197 g</label>
+      <label><input type="radio" name="q1" value="B"> B. 250 g</label>
+      <label><input type="radio" name="q1" value="C"> C. 0,789 g</label>
+      <label><input type="radio" name="q1" value="D"> D. 315,6 g</label>
+    </div>
+    <button onclick="checkAnswer('q1','A','Masse = Volume × Masse volumique = 250 × 0,789 = 197 g (3 chiffres significatifs)')">Valider</button>
+    <div class="feedback" id="feedback-q1"></div>
+  </div>
+
+  <div class="question" id="q2">
+    <h2>2. La densité de l’acide sulfurique est 1,84. Que signifie cette valeur ?</h2>
+    <div class="options">
+      <label><input type="radio" name="q2" value="A"> A. L’acide sulfurique est plus léger que l’eau</label>
+      <label><input type="radio" name="q2" value="B"> B. Il a une masse volumique de 1,84 g/mL</label>
+      <label><input type="radio" name="q2" value="C"> C. Il a une masse de 1,84 g pour 1 mL d’eau</label>
+      <label><input type="radio" name="q2" value="D"> D. Il est 1,84 fois plus dense que l’eau</label>
+    </div>
+    <button onclick="checkAnswer('q2','D','La densité est le rapport entre la masse volumique d’un corps et celle de l’eau (1 g/mL).')">Valider</button>
+    <div class="feedback" id="feedback-q2"></div>
+  </div>
+
+  <div class="question" id="q3">
+    <h2>3. Quelle est la masse volumique d’un liquide si 500 mL pèsent 650 g ?</h2>
+    <div class="options">
+      <label><input type="radio" name="q3" value="A"> A. 1,3 g/mL</label>
+      <label><input type="radio" name="q3" value="B"> B. 0,77 g/mL</label>
+      <label><input type="radio" name="q3" value="C"> C. 650 g/mL</label>
+      <label><input type="radio" name="q3" value="D"> D. 500 g/mL</label>
+    </div>
+    <button onclick="checkAnswer('q3','A','Masse volumique = Masse / Volume = 650 / 500 = 1,3 g/mL (2 chiffres significatifs)')">Valider</button>
+    <div class="feedback" id="feedback-q3"></div>
+  </div>
+
+  <div class="question" id="q4">
+    <h2>4. Un cylindre contient 100 mL de mercure. Sa masse volumique est de 13,6 g/mL. Quelle est la masse totale ?</h2>
+    <div class="options">
+      <label><input type="radio" name="q4" value="A"> A. 136 g</label>
+      <label><input type="radio" name="q4" value="B"> B. 13,6 g</label>
+      <label><input type="radio" name="q4" value="C"> C. 100 g</label>
+      <label><input type="radio" name="q4" value="D"> D. 1 360 g</label>
+    </div>
+    <button onclick="checkAnswer('q4','D','Masse = Volume × Masse volumique = 100 × 13,6 = 1 360 g (3 chiffres significatifs)')">Valider</button>
+    <div class="feedback" id="feedback-q4"></div>
+  </div>
+
+  <div class="question" id="q5">
+    <h2>5. Un liquide a une masse volumique de 0,92 g/mL. Quelle est sa densité par rapport à l’eau ?</h2>
+    <div class="options">
+      <label><input type="radio" name="q5" value="A"> A. 0,92</label>
+      <label><input type="radio" name="q5" value="B"> B. 1,08</label>
+      <label><input type="radio" name="q5" value="C"> C. 92</label>
+      <label><input type="radio" name="q5" value="D"> D. 9,2</label>
+    </div>
+    <button onclick="checkAnswer('q5','A','Densité = Masse volumique / Masse volumique de l’eau = 0,92 / 1 = 0,92')">Valider</button>
+    <div class="feedback" id="feedback-q5"></div>
+  </div>
+
+  <script>
+    function checkAnswer(questionId, correctValue, explanation) {
+      const radios = document.getElementsByName(questionId);
+      let selected = null;
+      for (const radio of radios) {
+        if (radio.checked) {
+          selected = radio.value;
+          break;
+        }
+      }
+      const feedback = document.getElementById("feedback-" + questionId);
+      if (!selected) {
+        feedback.innerHTML = "⛔️ Veuillez sélectionner une réponse.";
+        feedback.className = "feedback incorrect";
+        return;
+      }
+      if (selected === correctValue) {
+        feedback.innerHTML = "✅ Bonne réponse !<br>" + explanation;
+        feedback.className = "feedback correct";
+      } else {
+        feedback.innerHTML = "❌ Mauvaise réponse.<br>" + explanation;
+        feedback.className = "feedback incorrect";
+      }
+    }
+  </script>
+</body>
+</html>
